@@ -13,3 +13,5 @@ class Manager extends Employee{
 public class Driver1 {
 
 }
+//How private fields not inherit
+//Why must need to create a method for inheritance

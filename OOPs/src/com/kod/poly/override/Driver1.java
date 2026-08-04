@@ -1,0 +1,43 @@
+package com.kod.poly.override;
+
+class Banking
+{
+	int amount = 100;
+	public void fundTransfer(String accNo) //declared one method
+	{
+		System.out.println("Banking.fundTransfer().....");
+	}
+
+}
+
+class HDFC extends Banking//child and parent--extends keyword making sure that parent and child
+{//part of the inheritance - automatically non-private(fields and methods)of parent class are available here 
+	//1.child can use that method as is
+	//2.child can change the method's functionalities of parent class= overriding
+	
+	@Override
+	public void fundTransfer(String accNo)
+	{
+		//override= everything remains same,just logic change
+		System.out.println("HDFC.fundTransfer()....."+amount);
+	}
+}
+
+public class Driver1 {
+	public static void main(String[] args)
+	{
+		//create object of banking class
+		//int amount = 100;//100 is type  of int
+		Banking banking = new Banking();//new Banking() is a type of Banking...left side is reference and right side is actual object 
+		banking.fundTransfer("34722");
+		//compile time-fundTransfer(method should be available in banking)
+		//run time-it will call the method from Banking class-- run time call only actual object 
+		
+		Banking b1 = new HDFC();//Parent type Banking can refer Child object
+		b1.fundTransfer("455988453580");
+		//compile time-fundTransfer(method should be available in banking)
+		//run time- actual object is HDFC - so it will call the method of HDFC class- so output will be what is inside HDFC class--this is polymorphism.
+		//method call happens on actual object type
+	}
+
+}
