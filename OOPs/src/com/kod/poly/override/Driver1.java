@@ -16,6 +16,9 @@ class HDFC extends Banking//child and parent--extends keyword making sure that p
 	//2.child can change the method's functionalities of parent class= overriding
 	
 	@Override
+	//check rules
+	//we can also remove the annotation - but to remove some typo mistake we introduced this annotation in java 5
+	//you are telling compiler that you are overriding it 
 	public void fundTransfer(String accNo)
 	{
 		//override= everything remains same,just logic change
@@ -35,9 +38,14 @@ public class Driver1 {
 		
 		Banking b1 = new HDFC();//Parent type Banking can refer Child object
 		b1.fundTransfer("455988453580");
-		//compile time-fundTransfer(method should be available in banking)
-		//run time- actual object is HDFC - so it will call the method of HDFC class- so output will be what is inside HDFC class--this is polymorphism.
+		//compile time-(Banking b1)fundTransfer(method should be available in banking)
+		//run time- (new HDFC())actual object is HDFC - so it will call the method of HDFC class- so output will be what is inside HDFC class--this is polymorphism.
 		//method call happens on actual object type
 	}
 
 }
+
+// cross question - if in line 6 - 	public void fundTransfer(String accNo) //declared one method
+//if we change fundTransfer to something- what will happen
+//during compiling time - it will check Banking class- is fundTransfer method there - no - compilation failing only
+//at the run time - actual binding happens-- that willl call the method of HDFC class
